@@ -1,0 +1,108 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) / Terminal Aesthetic",
+  "purpose": "A professional, data-dense ML Ops dashboard for predicting customer churn. Follows a 'Control Room' design language focusing on clarity, metrics, and risk assessment.",
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["400", "600", "700"],
+      "usage": "Use for primary page titles, widget headers. NEVER use Inter for headings."
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Use for standard text, labels, and form inputs."
+    },
+    "data_and_mono": {
+      "family": "JetBrains Mono, monospace",
+      "weights": ["400", "500", "700"],
+      "usage": "CRITICAL: Use for all metrics, numbers, chart labels, and risk scores. Enhances the terminal/technical feel."
+    },
+    "scale": {
+      "h1": "text-3xl md:text-4xl tracking-tight font-semibold",
+      "h2": "text-xl md:text-2xl tracking-tight font-semibold",
+      "h3": "text-lg tracking-tight font-medium",
+      "body": "text-sm text-zinc-400",
+      "data_large": "text-4xl md:text-5xl font-mono tracking-tighter"
+    }
+  },
+  "colors": {
+    "background": {
+      "main": "#0A0A0B",
+      "card": "#121214",
+      "card_hover": "#1A1A1E"
+    },
+    "foreground": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "border": {
+      "default": "#27272A",
+      "focus": "#00F0FF"
+    },
+    "accents": {
+      "primary": "#00F0FF",
+      "primary_hover": "#00C2CC",
+      "danger": "#FF3B30",
+      "danger_bg": "rgba(255, 59, 48, 0.1)",
+      "warning": "#FFCC00",
+      "warning_bg": "rgba(255, 204, 0, 0.1)",
+      "success": "#00E676",
+      "success_bg": "rgba(0, 230, 118, 0.1)"
+    },
+    "charts": {
+      "color_1": "#00F0FF",
+      "color_2": "#8B5CF6",
+      "color_3": "#FF3B30",
+      "color_4": "#FFCC00"
+    }
+  },
+  "spacing_and_layout": {
+    "grid": "Control Room Grid (Dense, Data-heavy)",
+    "container_padding": "p-4 md:p-8",
+    "widget_padding": "p-5 md:p-6",
+    "gap": "gap-4 md:gap-6",
+    "border_radius": "rounded-none md:rounded-sm",
+    "alignment": "Left-align text and data. Center-align only gauges or specific standalone visualizations."
+  },
+  "components": {
+    "cards": "Flat background (#121214), 1px solid border (#27272A). No soft drop shadows. Use a subtle 'glow' drop-shadow-[0_0_15px_rgba(0,240,255,0.05)] only on active or critical widgets.",
+    "buttons": {
+      "primary": "bg-primary text-black font-semibold rounded-sm hover:bg-primary_hover transition-colors",
+      "secondary": "bg-transparent border border-border text-foreground hover:bg-card_hover transition-colors"
+    },
+    "inputs": "Shadcn UI standard inputs but customized: bg-[#0A0A0B] border-[#27272A] focus:ring-1 focus:ring-[#00F0FF] rounded-sm text-sm.",
+    "charts": "Recharts or Shadcn Charts. Use minimal grid lines (stroke-opacity 0.1). Font must be monospace for axes.",
+    "gauge": "Custom SVG or Recharts radial bar for Risk Score visualization. 0-30 Green, 31-70 Yellow, 71-100 Red."
+  },
+  "motion": {
+    "hover": "Subtle border color transitions and -translate-y-[1px]. Fast transitions (150ms).",
+    "entrance": "Staggered fade-up (opacity 0 to 1, y: 10 to 0) using framer-motion for dashboard widgets."
+  },
+  "icons": "lucide-react (Technical, minimal). Size 16px to 20px for inline context, 24px for headers.",
+  "media": {
+    "images": [
+      {
+        "category": "abstract_background",
+        "url": "https://images.pexels.com/photos/10325707/pexels-photo-10325707.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Vibrant orange lines and dots forming an abstract network on a dark background. Use selectively behind hero/login sections or empty states with a heavy dark overlay (bg-black/80)."
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure all text meets minimum 4.5:1 ratio against #121214. Secondary text must be #A1A1AA or lighter.",
+    "focus": "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00F0FF] focus:ring-offset-[#0A0A0B]",
+    "test_ids": "CRITICAL: All interactive elements MUST have data-testid attributes (e.g., data-testid='predict-churn-btn', data-testid='batch-upload-input')."
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind dark mode by forcing '<div className=\"dark\">' at the root or configuring tailwind to default to dark.",
+    "Install Google Fonts in index.css: @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap');",
+    "Set font variables in tailwind config: font-sans for Inter, font-heading for Outfit, font-mono for JetBrains Mono.",
+    "Build the dashboard using CSS Grid. Use 'Control Room' grid constraints (e.g., summary metrics span 1 col, main chart spans 2 or 3 cols).",
+    "Replace standard borders with 'border-zinc-800' or 'border-[#27272A]'. Remove all rounded-xl or rounded-lg; replace with rounded-sm or rounded-none for a sharper, technical feel.",
+    "Use lucide-react for all icons. Avoid importing external images except the provided abstract network background if needed for empty states.",
+    "For the gauge chart, use a half-doughnut Recharts component or custom SVG arc.",
+    "Ensure all forms use Shadcn UI components but customized to match the stark, dark theme."
+  ]
+}
